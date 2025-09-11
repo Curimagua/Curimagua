@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curimagua</title>
+    <link rel="stylesheet" href="02A-Estilos_CSS\02A-styles_Biblioteca.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="02B-Estilos_IMG\02B-curimagua.png" class="logo">
+            </div>
+            <div class="site-title">
+                <h1>Curimagua</h1>
+                <h2>Patio Virtual</h2>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="">Inicio</a></li>
+                    <li><a href="curimagua.html">Colegio Curimagua</a></li>
+                    <li><a href="TrasBambalinas.html">Tras Bambalinas</a></li>
+                    <li><a href="acercade.html">Acerca de</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <div class="site-title">
+        <h1>Música</h1>
+    </div>
+
+    <section id="partitura-didactica" style="max-width:900px;margin:2em auto;padding:2em;background:#f9f9f9;border-radius:12px;box-shadow:0 2px 8px #0001;">
+        <h2 style="text-align:center;">Creador de Partituras Didáctico</h2>
+        <p style="text-align:center;max-width:600px;margin:0 auto 1em auto;">
+            Aprende música escribiendo tus propias partituras. Haz clic en el pentagrama para agregar notas, elige la duración y la altura. Pulsa "Reproducir" para escuchar tu melodía. ¡Explora, experimenta y aprende sobre notas, escalas y ritmos!
+        </p>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:1em;">
+            <div id="partitura-container" style="background:#fff;padding:1em;border-radius:8px;box-shadow:0 1px 4px #0002;overflow-x:auto;max-width:100%;min-width:350px;"></div>
+            <div style="display:flex;gap:1em;align-items:center;flex-wrap:wrap;">
+                <label>Nota:
+                    <select id="nota-select">
+                        <option value="C4">Do</option>
+                        <option value="D4">Re</option>
+                        <option value="E4">Mi</option>
+                        <option value="F4">Fa</option>
+                        <option value="G4">Sol</option>
+                        <option value="A4">La</option>
+                        <option value="B4">Si</option>
+                        <option value="C5">Do (agudo)</option>
+                    </select>
+                </label>
+                <label>Duración:
+                    <select id="duracion-select">
+                        <option value="4">Negra</option>
+                        <option value="2">Blanca</option>
+                        <option value="1">Redonda</option>
+                        <option value="8">Corchea</option>
+                    </select>
+                </label>
+                <label style="margin-left:1em;">Velocidad (BPM):
+                    <input type="number" id="tempo-input" min="40" max="200" value="80" style="width:60px;">
+                </label>
+                <label style="margin-left:1em;display:flex;align-items:center;gap:0.3em;">
+                    <input type="checkbox" id="loop-checkbox"> Bucle
+                </label>
+                <button id="borrar-nota" style="background:#f44336;color:#fff;border:none;padding:0.5em 1em;border-radius:6px;">Borrar última</button>
+                <button id="limpiar-partitura" style="background:#2196f3;color:#fff;border:none;padding:0.5em 1em;border-radius:6px;">Limpiar</button>
+                <button id="reproducir-partitura" style="background:#4caf50;color:#fff;border:none;padding:0.5em 1em;border-radius:6px;">Reproducir</button>
+                <button id="ejemplo-ode" style="background:#ffb300;color:#222;border:none;padding:0.5em 1em;border-radius:6px;">Ejemplo: Ode to Joy</button>
+            </div>
+        </div>
+        <div style="margin-top:2em;text-align:center;max-width:700px;margin-left:auto;margin-right:auto;font-size:1.1em;">
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Sobre Curimagua Patio Virtual</h4>
+                <p>Plataforma de aprendizaje virtual que ofrece recursos educativos interactivos y personalizados y que fomenta el aprendizaje autónomo.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Sobre la U.E Curimagua</h4>
+                <p>El Colegio Curimagua es una unidad educativa ubicada en Agua Viva, sector Las
+                    Cuibas, Municipio Palavecino, Estado Lara; cuyo lema es “Educar para la excelencia”. El Colegio Curimagua se visiona como una institución educativa de gente
+                    proactiva y solidaria que estimula a cada alumno a ser un entusiasta constructor de sus
+                    saberes.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="Index.html">Inicio</a></li>
+                    <li><a href="curimagua.html">Curimagua</a></li>
+                    <li><a href="https://nunezeduardo.github.io/Portafolio/">Desarrollador</a></li>
+                </ul>
+            </div>
+        </div> 
+        <div class="footer-bottom">
+            <p>&copy; 2025 Curimagua Patio Virtual. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="03-Funcionalidad_Scripts\03-script_Proyectos.js"></script>
+    <script>
+    // --- Partitura Didáctica: Creador de partituras musicales simples ---
+    // Notas disponibles y sus frecuencias (octava 4 y 5)
+    const notasDisponibles = {
+        'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'G4': 392.00, 'A4': 440.00, 'B4': 493.88, 'C5': 523.25
+    };
+    const nombresNotas = {
+        'C4': 'Do', 'D4': 'Re', 'E4': 'Mi', 'F4': 'Fa', 'G4': 'Sol', 'A4': 'La', 'B4': 'Si', 'C5': 'Do (agudo)'
+    };
+    // Duraciones en relación a negra=1 (en segundos, suponiendo tempo 60bpm)
+    const duraciones = {
+        '1': 4, // redonda
+        '2': 2, // blanca
+        '4': 1, // negra
+        '8': 0.5 // corchea
+    };
+    let tempo = 80; // bpm
+    let loopPartitura = false;
+    let isPlaying = false;
+    let partitura = [];
+
+    // Renderizar el pentagrama y las notas
+    function renderPartitura() {
+        const container = document.getElementById('partitura-container');
+        container.innerHTML = '';
+        // SVG del pentagrama
+        const notaWidth = 50;
+        const margenIzq = 20;
+        const margenDer = 20;
+        const minNotas = 12;
+        const totalNotas = Math.max(partitura.length + 1, minNotas);
+        const width = margenIzq + margenDer + totalNotas * notaWidth;
+        const height = 120, margen = 30;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+        svg.style.display = 'block';
+        svg.style.margin = '0 auto';
+        // Dibujar 5 líneas del pentagrama
+        for(let i=0;i<5;i++){
+            const y = margen + i*18;
+            const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+            line.setAttribute('x1', margenIzq);
+            line.setAttribute('x2', width-margenDer);
+            line.setAttribute('y1', y);
+            line.setAttribute('y2', y);
+            line.setAttribute('stroke', '#222');
+            line.setAttribute('stroke-width', '2');
+            svg.appendChild(line);
+        }
+        // Dibujar las notas
+        // Colores según duración
+        const coloresDuracion = {
+            '1': '#fbc02d',   // redonda - amarillo
+            '2': '#fff176',   // blanca - amarillo claro
+            '4': '#1976d2',   // negra - azul
+            '8': '#43a047'    // corchea - verde
+        };
+        partitura.forEach((nota, idx) => {
+            const x = margenIzq + notaWidth/2 + idx*notaWidth;
+            const y = getYForNote(nota.nota);
+            // Círculo de la nota
+            const color = coloresDuracion[nota.duracion] || '#1976d2';
+            const circle = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+            circle.setAttribute('cx', x);
+            circle.setAttribute('cy', y);
+            circle.setAttribute('rx', 13);
+            circle.setAttribute('ry', 9);
+            circle.setAttribute('fill', color);
+            circle.setAttribute('stroke', '#222');
+            circle.setAttribute('stroke-width', '2');
+            svg.appendChild(circle);
+            // Plica para corchea, negra, blanca
+            if(nota.duracion!=='1'){
+                const plica = document.createElementNS('http://www.w3.org/2000/svg','rect');
+                plica.setAttribute('x', x+10);
+                plica.setAttribute('y', y-30);
+                plica.setAttribute('width', 3);
+                plica.setAttribute('height', 30);
+                plica.setAttribute('fill', '#222');
+                svg.appendChild(plica);
+            }
+            // Nombre de la nota
+            const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+            text.setAttribute('x', x);
+            text.setAttribute('y', y-18);
+            text.setAttribute('text-anchor', 'middle');
+            text.setAttribute('font-size', '12');
+            text.setAttribute('fill', '#444');
+            text.textContent = nombresNotas[nota.nota];
+            svg.appendChild(text);
+        });
+        // Permitir agregar nota haciendo clic en el pentagrama
+        svg.addEventListener('click', function(e){
+            const rect = svg.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            if(x<margenIzq) return;
+            // Agregar nota en la siguiente posición
+            const nota = document.getElementById('nota-select').value;
+            const duracion = document.getElementById('duracion-select').value;
+            partitura.push({nota, duracion});
+            renderPartitura();
+        });
+        container.appendChild(svg);
+    }
+
+    // Calcula la posición Y de la nota en el pentagrama
+    function getYForNote(nota) {
+        // C5 (Do agudo) arriba, C4 (Do grave) abajo
+        const posiciones = {
+            'C5': 30,
+            'B4': 39,
+            'A4': 48,
+            'G4': 57,
+            'F4': 66,
+            'E4': 75,
+            'D4': 84,
+            'C4': 93
+        };
+        return posiciones[nota] || 93;
+    }
+
+    // Reproducir la partitura usando Web Audio API
+    let audioCtx = null;
+    let playTimeout = null;
+    function reproducirPartitura() {
+        if(partitura.length===0 || isPlaying) return;
+        tempo = parseInt(document.getElementById('tempo-input').value) || 80;
+        loopPartitura = document.getElementById('loop-checkbox').checked;
+        isPlaying = true;
+        if(!audioCtx || audioCtx.state==='closed') audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let tiempo = audioCtx.currentTime;
+        partitura.forEach(notaObj => {
+            const freq = notasDisponibles[notaObj.nota];
+            const dur = duraciones[notaObj.duracion] * (60/tempo);
+            const osc = audioCtx.createOscillator();
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+            const gain = audioCtx.createGain();
+            gain.gain.value = 0.18;
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(tiempo);
+            osc.stop(tiempo+dur*0.9);
+            tiempo += dur;
+        });
+        // Calcular duración total
+        const totalDur = partitura.reduce((acc, n) => acc + duraciones[n.duracion]*(60/tempo), 0);
+        playTimeout = setTimeout(()=>{
+            isPlaying = false;
+            if(loopPartitura) reproducirPartitura();
+        }, totalDur*1000);
+    }
+
+    function detenerReproduccion() {
+        isPlaying = false;
+        if(playTimeout) clearTimeout(playTimeout);
+        if(audioCtx) audioCtx.close();
+    }
+
+    // Botones de control
+    document.addEventListener('DOMContentLoaded',()=>{
+        renderPartitura();
+        document.getElementById('borrar-nota').onclick = ()=>{
+            partitura.pop();
+            renderPartitura();
+        };
+        document.getElementById('limpiar-partitura').onclick = ()=>{
+            partitura = [];
+            renderPartitura();
+        };
+        document.getElementById('reproducir-partitura').onclick = reproducirPartitura;
+        document.getElementById('tempo-input').onchange = e => {
+            tempo = parseInt(e.target.value) || 80;
+        };
+        document.getElementById('loop-checkbox').onchange = e => {
+            loopPartitura = e.target.checked;
+        };
+        // Detener reproducción si se limpia o cambia partitura
+        document.getElementById('limpiar-partitura').onclick = ()=>{
+            detenerReproduccion();
+            partitura = [];
+            renderPartitura();
+        };
+        document.getElementById('borrar-nota').onclick = ()=>{
+            detenerReproduccion();
+            partitura.pop();
+            renderPartitura();
+        };
+        // Detener reproducción al cambiar ejemplo
+        document.getElementById('ejemplo-ode').onclick = ()=>{
+            detenerReproduccion();
+            // "Ode to Joy" (Beethoven) - fragmento en Do mayor
+            partitura = [
+                {nota:'E4', duracion:'4'}, {nota:'E4', duracion:'4'}, {nota:'F4', duracion:'4'}, {nota:'G4', duracion:'4'},
+                {nota:'G4', duracion:'4'}, {nota:'F4', duracion:'4'}, {nota:'E4', duracion:'4'}, {nota:'D4', duracion:'4'},
+                {nota:'C4', duracion:'4'}, {nota:'C4', duracion:'4'}, {nota:'D4', duracion:'4'}, {nota:'E4', duracion:'4'},
+                {nota:'E4', duracion:'2'}, {nota:'D4', duracion:'2'},
+                {nota:'D4', duracion:'1'},
+                {nota:'E4', duracion:'4'}, {nota:'E4', duracion:'4'}, {nota:'F4', duracion:'4'}, {nota:'G4', duracion:'4'},
+                {nota:'G4', duracion:'4'}, {nota:'F4', duracion:'4'}, {nota:'E4', duracion:'4'}, {nota:'D4', duracion:'4'},
+                {nota:'C4', duracion:'4'}, {nota:'C4', duracion:'4'}, {nota:'D4', duracion:'4'}, {nota:'E4', duracion:'4'},
+                {nota:'D4', duracion:'2'}, {nota:'C4', duracion:'2'},
+                {nota:'C4', duracion:'1'}
+            ];
+            renderPartitura();
+        };
+        document.getElementById('ejemplo-ode').onclick = ()=>{
+            // "Ode to Joy" (Beethoven) - fragmento en Do mayor
+            partitura = [
+                {nota:'E4', duracion:'4'}, {nota:'E4', duracion:'4'}, {nota:'F4', duracion:'4'}, {nota:'G4', duracion:'4'},
+                {nota:'G4', duracion:'4'}, {nota:'F4', duracion:'4'}, {nota:'E4', duracion:'4'}, {nota:'D4', duracion:'4'},
+                {nota:'C4', duracion:'4'}, {nota:'C4', duracion:'4'}, {nota:'D4', duracion:'4'}, {nota:'E4', duracion:'4'},
+                {nota:'E4', duracion:'2'}, {nota:'D4', duracion:'2'},
+                {nota:'D4', duracion:'1'},
+                {nota:'E4', duracion:'4'}, {nota:'E4', duracion:'4'}, {nota:'F4', duracion:'4'}, {nota:'G4', duracion:'4'},
+                {nota:'G4', duracion:'4'}, {nota:'F4', duracion:'4'}, {nota:'E4', duracion:'4'}, {nota:'D4', duracion:'4'},
+                {nota:'C4', duracion:'4'}, {nota:'C4', duracion:'4'}, {nota:'D4', duracion:'4'}, {nota:'E4', duracion:'4'},
+                {nota:'D4', duracion:'2'}, {nota:'C4', duracion:'2'},
+                {nota:'C4', duracion:'1'}
+            ];
+            renderPartitura();
+        };
+    });
+    </script>
+</body>
+</html>

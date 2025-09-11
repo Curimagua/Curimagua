@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playground de Pseudocódigo - Blog de Estadística</title>
+    <link rel="stylesheet" href="02A-Estilos_CSS/02A-styles_Playground.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1 class="site-title">Playground de Pseudocódigo</h1>
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="01-SEC_Galería.html">Galería</a></li>
+                <li><a href="01-SEC_CharlaIngles.html">Charla</a></li>
+                <li><a href="01-SEC-Tabla Periodica.html">Tabla Periódica</a></li>
+                <li><a href="01-SEC_Lienzo.html">Lienzo</a></li>
+                <li><a href="01-SEC_Celula.html">Células</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="playground-container">
+        <div class="help-section">
+            <h2>🎯 Comandos Disponibles</h2>
+            <div class="commands-grid">
+                <div class="command-group">
+                    <h3>📝 Variables y Mostrar</h3>
+                    <code>mi_numero = 5</code><br>
+                    <code>mi_texto = "Hola"</code><br>
+                    <code>mi_lista = [1, 2, 3]</code><br>
+                    <code>mostrar "Hola mundo"</code><br>
+                    <code>mostrar mi_numero</code>
+                </div>
+                <div class="command-group">
+                    <h3>� Arte y Animaciones</h3>
+                    <code>dibujar estrella en 200 100 color dorado tamaño 60</code><br>
+                    <code>animar color cuadrado en 150 150 tamaño 50 de rojo a azul</code><br>
+                    <code>animar tamaño circulo en 250 200 color rosa de 20 a 80</code>
+                </div>
+                <div class="command-group">
+                    <h3>🔢 Matemáticas</h3>
+                    <code>calcular 5*8+3^2</code><br>
+                    <code>graficar funcion 100+50*Math.sin(x/30)</code>
+                </div>
+                <div class="command-group">
+                    <h3>🧪 Simulaciones Científicas</h3>
+                    <code>simular gravedad en 100 80 color azul</code><br>
+                    <code>simular orbita en 200 150 radio 70 color rojo</code><br>
+                    <code>simular rebote en 120 100 color verde</code><br>
+                    <code>simular browniano en 180 120 color morado</code><br>
+                    <code>simular onda color celeste</code><br>
+                    <code>simular crecimiento poblacional</code><br>
+                    <code>simular caida libre desde 250</code><br>
+                    <code>detener simulacion</code>
+                </div>
+                <div class="command-group">
+                    <h3>🎮 Videojuegos Avanzados</h3>
+                    <code>crear sprite heroe circulo azul en 100 150 tamaño 35</code><br>
+                    <code>sprite heroe control flechas</code><br>
+                    <code>heroe trail activar</code><br>
+                    <code>heroe fisica activar</code><br>
+                    <code>crear enemigo perseguidor triangulo rojo en 400 100 ia perseguir</code><br>
+                    <code>crear powerup turbo velocidad en 200 80</code><br>
+                    <code>crear coleccionable gema1 estrella dorado en 180 120</code><br>
+                    <code>iniciar juego</code><br>
+                    <code>parar juego</code><br>
+                    <code>mostrar puntuacion</code>
+                </div>
+                <div class="command-group">
+                    <h3>💥 Efectos Especiales</h3>
+                    <code>explosion en 300 200 color amarillo</code>
+                </div>
+                <div class="command-group">
+                    <h3>✨ Comando Especial</h3>
+                    <code>eduardo</code> <span style="color:#888"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="editor-section">
+            <div class="editor-header">
+                <h2>✨ Mi Código</h2>
+                <div class="editor-controls">
+                    <button id="btn-run" class="control-btn run-btn">▶️ Ejecutar</button>
+                    <button id="btn-clear" class="control-btn">🗑️ Limpiar</button>
+                    <button id="btn-example" class="control-btn">📋 Ejemplo</button>
+                </div>
+            </div>
+            <textarea id="pseudocode-editor" class="code-editor" placeholder="¡Escribe tu código aquí!
+
+Ejemplo:
+mi_nombre = &quot;Ana&quot;
+mostrar &quot;Hola &quot; + mi_nombre
+dibujar circulo rojo
+sumar 2 + 3"></textarea>
+        </div>
+
+        <div class="output-section">
+            <h2>🖥️ Resultado</h2>
+            <div id="output-area" class="output-container">
+                <div id="text-output" class="text-output"></div>
+                <canvas id="drawing-canvas" class="drawing-canvas" width="400" height="300"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 Blog de Estadística. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="03-Funcionalidad_Scripts\02-playground-avanzado.js"></script>
+</body>
+</html>

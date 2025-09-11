@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curimagua</title>
+    <link rel="stylesheet" href="02A-Estilos_CSS\02A-styles_Biblioteca.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="02B-Estilos_IMG\02B-curimagua.png" class="logo">
+            </div>
+            <div class="site-title">
+                <h1>Curimagua</h1>
+                <h2>Patio Virtual</h2>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="Index.html">Inicio</a></li>
+                    <li><a href="#">Episodios</a></li>
+                    <li><a href="#">Categorías</a></li>
+                    <li><a href="#">Acerca de</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="site-title">
+        <h1>Simulador de Física</h1>
+        <p>¡Explora conceptos como gravedad, fricción, empuje, magnetismo y resistencia del viento de forma visual y divertida!</p>
+    </div>
+    <main style="display: flex; flex-direction: column; align-items: center; margin: 2rem 0;">
+        <canvas id="simuladorFisica" width="600" height="400" style="border:2px solid #4a90e2; background: #f8fafc; border-radius: 10px;"></canvas>
+    <section style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;">
+            <div>
+                <label style="color:yellow;font-weight:bold;">Gravedad global: <input type="range" id="gravedad" min="0" max="2" step="0.01" value="1"></label>
+                <span id="gravedadVal" style="color:yellow;">1</span>
+            </div>
+            <div>
+                <label style="color:yellow;font-weight:bold;">Fricción global: <input type="range" id="friccion" min="0" max="0.2" step="0.01" value="0.05"></label>
+                <span id="friccionVal" style="color:yellow;">0.05</span>
+            </div>
+            <div>
+                <label style="color:yellow;font-weight:bold;">Empuje global: <input type="range" id="empuje" min="0" max="1" step="0.01" value="0"></label>
+                <span id="empujeVal" style="color:yellow;">0</span>
+            </div>
+            <div>
+                <label style="color:yellow;font-weight:bold;">Magnetismo global: <input type="range" id="magnetismo" min="-1" max="1" step="0.01" value="0"></label>
+                <span id="magnetismoVal" style="color:yellow;">0</span>
+            </div>
+            <div>
+                <label style="color:yellow;font-weight:bold;">Viento global: <input type="range" id="viento" min="-0.5" max="0.5" step="0.01" value="0"></label>
+                <span id="vientoVal" style="color:yellow;">0</span>
+            </div>
+            <div>
+                <label style="color:yellow;font-weight:bold;">Elasticidad global: <input type="range" id="rebote" min="0" max="1" step="0.01" value="0.7"></label>
+                <span id="reboteVal" style="color:yellow;">0.7</span>
+            </div>
+            <div>
+                <label style="color:yellow;font-weight:bold;">Densidad aire: <input type="range" id="aire" min="0" max="2" step="0.01" value="1"></label>
+                <span id="aireVal" style="color:yellow;">1</span>
+            </div>
+            <div>
+                <button id="addBall" style="padding: 0.5rem 1rem; background: #f1c40f; color: #222; border: none; border-radius: 5px; cursor: pointer; font-weight:bold;">Añadir bola</button>
+                <button id="addBox" style="padding: 0.5rem 1rem; background: #f1c40f; color: #222; border: none; border-radius: 5px; cursor: pointer; font-weight:bold;">Añadir caja</button>
+                <button id="addObstacle" style="padding: 0.5rem 1rem; background: #f1c40f; color: #222; border: none; border-radius: 5px; cursor: pointer; font-weight:bold;">Añadir obstáculo</button>
+            </div>
+            <div style="flex-basis:100%;height:0;"></div>
+            <div id="cuerpoControls" style="background:#222a; color:yellow; border-radius:8px; padding:1rem; margin-top:1rem; display:none; flex-direction:column; gap:0.5rem; min-width:220px;">
+                <span style="font-weight:bold;">Propiedades del cuerpo seleccionado:</span>
+                <label>Masa: <input type="range" id="masaCuerpo" min="0.1" max="5" step="0.1" value="1"></label>
+                <label>Fricción: <input type="range" id="friccionCuerpo" min="0" max="0.2" step="0.01" value="0.05"></label>
+                <label>Elasticidad: <input type="range" id="reboteCuerpo" min="0" max="1" step="0.01" value="0.7"></label>
+                <label>Color: <input type="color" id="colorCuerpo" value="#4a90e2"></label>
+                <button id="borrarCuerpo" style="background:#e74c3c; color:#fff; border:none; border-radius:5px; padding:0.3rem 1rem; margin-top:0.5rem;">Eliminar cuerpo</button>
+            </div>
+            <div id="obstaculoControls" style="background:#222a; color:yellow; border-radius:8px; padding:1rem; margin-top:1rem; display:none; flex-direction:column; gap:0.5rem; min-width:220px;">
+                <span style="font-weight:bold;">Mover obstáculo:</span>
+                <label>X: <input type="range" id="obsX" min="0" max="600" step="1"></label>
+                <label>Y: <input type="range" id="obsY" min="0" max="400" step="1"></label>
+                <button id="borrarObstaculo" style="background:#e74c3c; color:#fff; border:none; border-radius:5px; padding:0.3rem 1rem; margin-top:0.5rem;">Eliminar obstáculo</button>
+            </div>
+            <button id="resetSim" style="padding: 0.5rem 1rem; background: #4a90e2; color: #fff; border: none; border-radius: 5px; cursor: pointer;">Reiniciar</button>
+        </section>
+        <p style="margin-top:1rem; color:#555; font-size:1rem; max-width:600px;">Arrastra la bolita con el mouse para experimentar. Ajusta los controles para ver cómo cambian las fuerzas físicas en el movimiento.</p>
+    </main>
+    
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Sobre Curimagua Podcast</h4>
+                <p>Plataforma de podcast educativo comprometida con la innovación en el aprendizaje.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Sobre la U.E Curimagua</h4>
+                <p>El Colegio Curimagua es una unidad educativa ubicada en Agua Viva, sector Las
+                    Cuibas, Municipio Palavecino, Estado Lara; cuyo lema es “Educar para la excelencia”. El Colegio Curimagua se visiona como una institución educativa de gente
+                    proactiva y solidaria que estimula a cada alumno a ser un entusiasta constructor de sus
+                    saberes.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Episodios</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Podcast Escolar. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="03-Funcionalidad_Scripts/02-simuladorfisica.js"></script>
+    <script src="03-Funcionalidad_Scripts/03-script_Biblioteca.js"></script>
+</body>
+</html>

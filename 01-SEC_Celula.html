@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructor de Células - Curimagua</title>
+    <link rel="stylesheet" href="02A-Estilos_CSS\02A-Styles_Celulas.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="02B-Estilos_IMG\02B-curimagua.png" class="logo">
+            </div>
+            <div class="site-title">
+                <h1>Curimagua</h1>
+                <h2>Patio Virtual</h2>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="">Inicio</a></li>
+                    <li><a href="curimagua.html">Colegio Curimagua</a></li>
+                    <li><a href="TrasBambalinas.html">Tras Bambalinas</a></li>
+                    <li><a href="acercade.html">Acerca de</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+  
+    <main class="cell-builder-container">
+        <!-- Panel de control izquierdo -->
+        <div class="control-panel">
+            <!-- Panel de organelos -->
+            <div class="organelles-panel">
+                <h2>Organelos Celulares</h2>
+                <div class="organelle-items">
+                    <div class="organelle-item" draggable="true" data-type="nucleus">Núcleo</div>
+                    <div class="organelle-item" draggable="true" data-type="mitochondria">Mitocondria</div>
+                    <div class="organelle-item" draggable="true" data-type="chloroplast">Cloroplasto</div>
+                    <div class="organelle-item" draggable="true" data-type="golgi">Aparato de Golgi</div>
+                    <div class="organelle-item" draggable="true" data-type="roughER">R.E. Rugoso</div>
+                    <div class="organelle-item" draggable="true" data-type="smoothER">R.E. Liso</div>
+                    <div class="organelle-item" draggable="true" data-type="lysosome">Lisosoma</div>
+                    <div class="organelle-item" draggable="true" data-type="ribosome">Ribosoma</div>
+                    <div class="organelle-item" draggable="true" data-type="vacuole">Vacuola</div>
+                    <div class="organelle-item" draggable="true" data-type="barr">Cuerpo de Barr</div>
+                    <div class="organelle-item" draggable="true" data-type="melanosomes">Melanosoma</div>
+                    <div class="organelle-item" draggable="true" data-type="glyoxysomes">Glioxisoma</div>
+                    <div class="organelle-item" draggable="true" data-type="plastids">Plasto</div>
+                </div>
+            </div>
+
+            <!-- Panel de entorno -->
+            <div class="environment-panel">
+                <h2>Entorno Celular</h2>
+                <select class="environment-select" id="environmentSelect">
+                    <option value="normal">Entorno Normal</option>
+                    <option value="acidic">Entorno Ácido</option>
+                    <option value="basic">Entorno Básico</option>
+                    <option value="hypotonic">Entorno Hipotónico</option>
+                    <option value="hypertonic">Entorno Hipertónico</option>
+                </select>
+            </div>
+
+            <!-- Controles de simulación -->
+            <div class="simulation-controls">
+                <h2>Controles de Simulación</h2>
+                <button class="control-btn" id="startSimulation">Iniciar Simulación</button>
+                <button class="control-btn" id="pauseSimulation">Pausar Simulación</button>
+                <button class="control-btn" id="resetCell">Reiniciar Célula</button>
+            </div>
+
+            <!-- Panel de ADN -->
+            <div class="dna-panel">
+                <h2>Secuencia de ADN</h2>
+                <div class="dna-viewer" id="dnaViewer">
+                    <p>La secuencia de ADN se mostrará aquí cuando agregues organelos...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área de trabajo de la célula -->
+        <div class="cell-workspace">
+            <canvas id="cellCanvas"></canvas>
+        </div>
+
+        <!-- Panel de información -->
+        <div class="cell-info-panel">
+            <h2>Información de la Célula</h2>
+            <div id="cellInfo">
+                <p>Arrastra y suelta organelos desde el panel izquierdo para construir tu célula.</p>
+            </div>
+
+            <div class="cell-stats">
+                <h2>Estadísticas</h2>
+                <div id="cellStats">
+                    <p>Eficiencia energética: <span id="energyEfficiency">0%</span></p>
+                    <p>Salud celular: <span id="cellHealth">100%</span></p>
+                    <p>Adaptabilidad: <span id="adaptability">Baja</span></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Sobre Curimagua Patio Virtual</h4>
+                <p>Plataforma de aprendizaje virtual que ofrece recursos educativos interactivos y personalizados y que fomenta el aprendizaje autónomo.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Sobre la U.E Curimagua</h4>
+                <p>El Colegio Curimagua es una unidad educativa ubicada en Agua Viva, sector Las
+                    Cuibas, Municipio Palavecino, Estado Lara; cuyo lema es “Educar para la excelencia”. El Colegio Curimagua se visiona como una institución educativa de gente
+                    proactiva y solidaria que estimula a cada alumno a ser un entusiasta constructor de sus
+                    saberes.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="Index.html">Inicio</a></li>
+                    <li><a href="curimagua.html">Curimagua</a></li>
+                    <li><a href="https://nunezeduardo.github.io/Portafolio/">Desarrollador</a></li>
+                </ul>
+            </div>
+        </div> 
+        <div class="footer-bottom">
+            <p>&copy; 2025 Curimagua Patio Virtual. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="03-Funcionalidad_Scripts\03-script_Celula.js"></script>
+</body>
+</html>
