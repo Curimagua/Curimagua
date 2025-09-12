@@ -1,0 +1,89 @@
+
+/* Estilos para la Tabla Periódica */
+.periodic-table-container {
+	max-width: 1200px;
+	margin: 40px auto;
+	padding: 20px;
+	background: #f8fafc;
+	border-radius: 16px;
+	box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.periodic-table {
+	display: grid;
+	grid-template-columns: repeat(18, 40px);
+	grid-auto-rows: 40px;
+	gap: 6px;
+	justify-content: center;
+	margin: 30px 0 20px 0;
+}
+
+.element {
+	background: #fff;
+	border: 2px solid #e0e7ef;
+	border-radius: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.9em;
+	cursor: pointer;
+	transition: box-shadow 0.2s, border 0.2s;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+	position: relative;
+}
+.element:hover {
+	border: 2px solid #38b6ff;
+	box-shadow: 0 2px 8px rgba(56,182,255,0.12);
+	z-index: 2;
+}
+.element .number {
+	font-size: 0.7em;
+	color: #888;
+	position: absolute;
+	top: 4px;
+	left: 6px;
+}
+.element .symbol {
+	font-size: 1.2em;
+	font-weight: bold;
+	color: #222;
+}
+.element .name {
+	font-size: 0.7em;
+	color: #555;
+}
+
+/* Colores por tipo de elemento */
+.element.nonmetal { background: #e3f6fd; }
+.element.noble-gas { background: #ffe6f7; }
+.element.alkali-metal { background: #fff7e6; }
+.element.alkaline-earth-metal { background: #e6ffe6; }
+.element.metalloid { background: #f3e6ff; }
+.element.halogen { background: #fff0e6; }
+.element.post-transition-metal { background: #e6f7ff; }
+.element.transition-metal { background: #f0f8ff; }
+.element.lanthanide { background: #f9e6ff; }
+.element.actinide { background: #ffe6e6; }
+
+.element-details {
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+	padding: 24px 18px;
+	margin: 0 auto 20px auto;
+	max-width: 400px;
+	min-height: 120px;
+	transition: box-shadow 0.2s;
+}
+.element-details h2 {
+	margin-top: 0;
+	color: #38b6ff;
+}
+.element-details p {
+	margin: 6px 0;
+	color: #333;
+}
+.element-details strong {
+	color: #222;
+}
